@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Қазақ-Жоңғар соғысы | Стори-мап</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Georgia, 'Times New Roman', serif; background: #f5ede0; color: #2a1a08; }
+  h1 { font-size: 22px; font-weight: 700; text-align: center; padding: 18px 16px 4px; color: #6a2a00; letter-spacing: 0.5px; }
+  .subtitle { text-align: center; font-size: 13px; color: #8a5a30; padding-bottom: 14px; font-style: italic; }
+  .layout { display: grid; grid-template-columns: 1fr 300px; height: calc(100vh - 90px); min-height: 480px; }
+  .map-area { position: relative; background: #e8d8b8; overflow: hidden; }
+  .map-area svg { width: 100%; height: 100%; }
+  .sidebar { display: flex; flex-direction: column; background: #fdf6ec; border-left: 1px solid #d4b890; overflow: hidden; }
+  .timeline { flex: 1; overflow-y: auto; }
+  .event-btn {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 10px 14px; border: none; background: transparent;
+    cursor: pointer; text-align: left; width: 100%;
+    border-bottom: 0.5px solid rgba(120,60,20,0.15);
+    transition: background 0.15s;
+  }
+  .event-btn:hover { background: rgba(120,60,20,0.07); }
+  .event-btn.active { background: rgba(120,60,20,0.14); border-left: 3px solid #a04010; }
+  .event-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; margin-top: 4px; }
+  .event-year { font-size: 12px; font-weight: 700; color: #7a4a20; min-width: 36px; flex-shrink: 0; padding-top: 1px; font-family: Georgia, serif; }
+  .event-title { font-size: 13px; font-weight: 600; color: #2a1a08; line-height: 1.4; font-family: Georgia, serif; }
+  .event-short { font-size: 11.5px; color: #6a4a2a; line-height: 1.4; margin-top: 2px; font-family: Georgia, serif; }
+  .detail-panel { background: #fff8f0; border-top: 1px solid #d4b890; padding: 14px; min-height: 100px; }
+  .detail-title { font-size: 14px; font-weight: 700; color: #7a2a00; margin-bottom: 6px; font-family: Georgia, serif; }
+  .detail-body { font-size: 12.5px; color: #3a2010; line-height: 1.65; font-family: Georgia, serif; }
+  .legend { display: flex; gap: 12px; padding: 8px 14px; background: rgba(0,0,0,0.04); border-top: 0.5px solid rgba(120,60,20,0.2); flex-wrap: wrap; }
+  .legend-item { display: flex; align-items: center; gap: 5px; font-size: 10.5px; color: #5a3a20; font-family: Georgia, serif; }
+  @media (max-width: 640px) {
+    .layout { grid-template-columns: 1fr; grid-template-rows: 300px 1fr; height: auto; }
+    .sidebar { border-left: none; border-top: 1px solid #d4b890; max-height: 420px; }
+  }
+</style>
+</head>
+<body>
+<h1>Қазақ-Жоңғар соғысы</h1>
+<div class="subtitle">1635–1757 · Тарихи стори-мап</div>
+<div class="layout">
+  <div class="map-area">
+    <svg viewBox="0 0 620 520" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round"/>
+        </marker>
+      </defs>
+      <rect width="620" height="520" fill="#e8d8b8"/>
+      <!-- Mountains -->
+      <polygon points="80,210 105,165 130,180 160,155 195,175 220,160 255,172 280,185" fill="#c8b898" stroke="#a89878" stroke-width="0.7"/>
+      <polygon points="255,172 280,165 315,152 350,163 385,155 415,167 445,158 480,170 510,180" fill="#c8b898" stroke="#a89878" stroke-width="0.7"/>
+      <!-- Steppe -->
+      <ellipse cx="250" cy="300" rx="220" ry="100" fill="#d4c490" opacity="0.4"/>
+      <!-- Balkhash -->
+      <ellipse cx="430" cy="248" rx="85" ry="30" fill="#8cc4d8" opacity="0.75"/>
+      <text x="430" y="252" text-anchor="middle" font-size="11" fill="#2a6080" font-family="Georgia,serif">Балқаш көлі</text>
+      <!-- Aral -->
+      <ellipse cx="80" cy="385" rx="44" ry="28" fill="#8cc4d8" opacity="0.65"/>
+      <text x="80" y="389" text-anchor="middle" font-size="10" fill="#2a6080" font-family="Georgia,serif">Арал теңізі</text>
+      <!-- Syrdarya -->
+      <path d="M38,370 Q100,340 160,328 Q230,312 295,322 Q350,332 410,358" fill="none" stroke="#6aabcc" stroke-width="2.5" opacity="0.8"/>
+      <text x="230" y="310" text-anchor="middle" font-size="10" fill="#3a80a0" font-family="Georgia,serif">Сырдария</text>
+      <!-- Ili river -->
+      <path d="M490,215 Q450,240 410,260 Q370,278 330,290 Q290,300 255,312" fill="none" stroke="#6aabcc" stroke-width="1.8" opacity="0.65"/>
+      <!-- Region labels -->
+      <text x="220" y="275" text-anchor="middle" font-size="13" fill="#5a3a10" font-family="Georgia,serif" font-weight="700">Орта жүз</text>
+      <text x="130" y="345" text-anchor="middle" font-size="13" fill="#5a3a10" font-family="Georgia,serif" font-weight="700">Кіші жүз</text>
+      <text x="460" y="295" text-anchor="middle" font-size="12" fill="#8a4a10" font-family="Georgia,serif" font-weight="700">Жоңғария</text>
+      <text x="310" y="420" text-anchor="middle" font-size="13" fill="#5a3a10" font-family="Georgia,serif" font-weight="700">Ұлы жүз</text>
+      <text x="255" y="145" text-anchor="middle" font-size="10" fill="#6a5a40" font-family="Georgia,serif">Тянь-Шань тауы</text>
+      <!-- Event markers -->
+      <circle id="m1" cx="490" cy="265" r="13" fill="#c04010" stroke="white" stroke-width="2" opacity="0.35" style="cursor:pointer"/>
+      <text id="mt1" x="490" y="270" text-anchor="middle" font-size="11" fill="white" font-family="Georgia,serif" font-weight="700" style="pointer-events:none">1</text>
+      <circle id="m2" cx="268" cy="318" r="13" fill="#c04010" stroke="white" stroke-width="2" opacity="0.35" style="cursor:pointer"/>
+      <text id="mt2" x="268" y="323" text-anchor="middle" font-size="11" fill="white" font-family="Georgia,serif" font-weight="700" style="pointer-events:none">2</text>
+      <circle id="m3" cx="195" cy="358" r="13" fill="#207a30" stroke="white" stroke-width="2" opacity="0.35" style="cursor:pointer"/>
+      <text id="mt3" x="195" y="363" text-anchor="middle" font-size="11" fill="white" font-family="Georgia,serif" font-weight="700" style="pointer-events:none">3</text>
+      <circle id="m4" cx="345" cy="305" r="13" fill="#207a30" stroke="white" stroke-width="2" opacity="0.35" style="cursor:pointer"/>
+      <text id="mt4" x="345" y="310" text-anchor="middle" font-size="11" fill="white" font-family="Georgia,serif" font-weight="700" style="pointer-events:none">4</text>
+      <circle id="m5" cx="295" cy="255" r="13" fill="#1a5a90" stroke="white" stroke-width="2" opacity="0.35" style="cursor:pointer"/>
+      <text id="mt5" x="295" y="260" text-anchor="middle" font-size="11" fill="white" font-family="Georgia,serif" font-weight="700" style="pointer-events:none">5</text>
+      <circle id="m6" cx="510" cy="205" r="13" fill="#7a2090" stroke="white" stroke-width="2" opacity="0.35" style="cursor:pointer"/>
+      <text id="mt6" x="510" y="210" text-anchor="middle" font-size="11" fill="white" font-family="Georgia,serif" font-weight="700" style="pointer-events:none">6</text>
+      <!-- Movement arrows -->
+      <path id="a1" d="M482,268 Q400,280 285,313" fill="none" stroke="#c04010" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arr)" opacity="0.2"/>
+      <path id="a3" d="M208,356 Q270,340 332,310" fill="none" stroke="#207a30" stroke-width="2" marker-end="url(#arr)" opacity="0.2"/>
+      <!-- Compass -->
+      <g transform="translate(575,480)">
+        <circle r="18" fill="rgba(255,255,255,0.55)" stroke="#a08060" stroke-width="0.7"/>
+        <text text-anchor="middle" y="-5" font-size="9" fill="#5a4020" font-family="Georgia,serif">С</text>
+        <text text-anchor="middle" y="13" font-size="9" fill="#5a4020" font-family="Georgia,serif">О</text>
+        <text x="-12" y="3.5" text-anchor="middle" font-size="9" fill="#5a4020" font-family="Georgia,serif">Б</text>
+        <text x="12" y="3.5" text-anchor="middle" font-size="9" fill="#5a4020" font-family="Georgia,serif">Ш</text>
+        <line x1="0" y1="-11" x2="0" y2="11" stroke="#5a4020" stroke-width="0.6"/>
+        <line x1="-11" y1="0" x2="11" y2="0" stroke="#5a4020" stroke-width="0.6"/>
+      </g>
+    </svg>
+  </div>
+  <div class="sidebar">
+    <div class="timeline" id="timeline"></div>
+    <div class="detail-panel" id="detail">
+      <div class="detail-title">Оқиғаны таңдаңыз</div>
+      <div class="detail-body">Сол жақтағы картадан немесе тізімнен тарихи кезеңді таңдаңыз.</div>
+    </div>
+    <div class="legend">
+      <div class="legend-item"><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="#c04010"/></svg> Жоңғар шабуылы</div>
+      <div class="legend-item"><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="#207a30"/></svg> Қазақ жеңісі</div>
+      <div class="legend-item"><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="#1a5a90"/></svg> Саяси оқиға</div>
+      <div class="legend-item"><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="#7a2090"/></svg> Аяқталу</div>
+    </div>
+  </div>
+</div>
+<script>
+const events = [
+  { id:1, year:"1635", color:"#c04010", title:"Жоңғар хандығының құрылуы", short:"Батыр хонтайшы жоңғарларды біріктіреді", detail:"1635 жылы Батыр хонтайшы төрт ойрат тайпасын біріктіріп, Жоңғар хандығын құрды. Мықты мемлекет Орта Азия далаларына үстемдік орнатуға ұмтылды. Қазақ жерлеріне алғашқы шапқыншылықтар осы кезеңде басталды.", markers:["m1"], arrows:["a1"] },
+  { id:2, year:"1723", color:"#c04010", title:"Ақтабан шұбырынды", short:"\"Үш жылдық апат\" — жаппай қашу", detail:"Жоңғарлардың 1723 жылғы кенет шабуылы қазақтарды тұрақты мекендерінен айырды. «Ақтабан шұбырынды, Алқакөл сулама» деп аталған бұл оқиғада жүз мыңдаған адам қаза тапты, малы мен мүлкін жоғалтты. Бұл қазақ тарихының ең қасіретті беттерінің бірі.", markers:["m2"], arrows:["a1"] },
+  { id:3, year:"1726", color:"#207a30", title:"Бұланты шайқасы", short:"«Қалмақ қырылған» — алғашқы ірі жеңіс", detail:"1726 жылы үш жүздің бірлескен күші жоңғарларды Бұланты өзені маңында жеңді. Бұл шайқас «Қалмақ қырылған» деп аталды. Әнет баба мен Төле бидің ұйымдастыруымен өткен бұл жеңіс қазақтарға рухани серпіліс берді.", markers:["m3"], arrows:["a3"] },
+  { id:4, year:"1730", color:"#207a30", title:"Анырақай шайқасы", short:"Қазақтың ұлы бетбұрысты шайқасы", detail:"1730 жылы Балқаш маңындағы Анырақай жерінде болған ұлы шайқаста Қаракерей Қабанбай, Қанжығалы Бөгенбай, Шақшақ Жәнібек батырлар бастаған қазақ жасақтары жоңғарларды ірі жеңіліске ұшыратты. Бұл шайқас жоңғар қатеріне тойтарыс берудің бетбұрысты кезеңі болды.", markers:["m4"], arrows:["a3"] },
+  { id:5, year:"1740", color:"#1a5a90", title:"Абылай ханның саясаты", short:"Дипломатия мен соғыстың үйлесімі", detail:"Абылай сұлтан (кейін хан) жоңғарларға қарсы күресте де, Ресей мен Қытаймен келіссөздерде де данагөй саясаткер ретінде танылды. Ол жоңғар тұтқынында болып, одан аман оралып, соңында қазақтың үш жүзінің ханы болды.", markers:["m5"], arrows:[] },
+  { id:6, year:"1757", color:"#7a2090", title:"Жоңғар хандығының жойылуы", short:"Цин империясы жоңғарларды талқандайды", detail:"1757 жылы Цин империясы Жоңғар хандығын толығымен жойды. Жоңғар халқының басым бөлігі қырғынға ұшырады — бұл тарихта «жоңғар геноциді» деп те аталады. Ғасырлық қауіп жойылды, бірақ бос қалған жерлерге Цин мен Ресей үстемдігі орнай бастады.", markers:["m6"], arrows:[] }
+];
+
+const tl = document.getElementById('timeline');
+const detail = document.getElementById('detail');
+
+events.forEach(ev => {
+  const btn = document.createElement('button');
+  btn.className = 'event-btn';
+  btn.dataset.id = ev.id;
+  btn.innerHTML = `<span class="event-dot" style="background:${ev.color}"></span><span class="event-year">${ev.year}</span><div><div class="event-title">${ev.title}</div><div class="event-short">${ev.short}</div></div>`;
+  btn.onclick = () => selectEvent(ev.id);
+  tl.appendChild(btn);
+
+  ev.markers.forEach(mid => {
+    const el = document.getElementById(mid);
+    if(el) el.addEventListener('click', () => selectEvent(ev.id));
+  });
+});
+
+function selectEvent(id) {
+  const ev = events.find(e => e.id === id);
+  if(!ev) return;
+  document.querySelectorAll('.event-btn').forEach(b => b.classList.remove('active'));
+  const btn = document.querySelector(`[data-id="${id}"]`);
+  if(btn) { btn.classList.add('active'); btn.scrollIntoView({block:'nearest'}); }
+  detail.innerHTML = `<div class="detail-title">${ev.year} — ${ev.title}</div><div class="detail-body">${ev.detail}</div>`;
+  events.forEach(e => {
+    e.markers.forEach(mid => {
+      const m = document.getElementById(mid);
+      if(m) m.setAttribute('opacity', e.id === id ? '1' : '0.3');
+    });
+    e.arrows.forEach(aid => {
+      const a = document.getElementById(aid);
+      if(a) a.setAttribute('opacity', e.id === id ? '0.85' : '0.15');
+    });
+  });
+}
+selectEvent(1);
+</script>
+</body>
+</html>
